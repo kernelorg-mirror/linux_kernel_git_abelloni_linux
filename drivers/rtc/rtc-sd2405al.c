@@ -129,7 +129,7 @@ static int sd2405al_set_time(struct device *dev, struct rtc_time *time)
 	data[SD2405AL_REG_T_HOUR] = bin2bcd(time->tm_hour) | SD2405AL_BIT_24H;
 	data[SD2405AL_REG_T_DAY] = bin2bcd(time->tm_mday);
 	data[SD2405AL_REG_T_WEEK] = bin2bcd(time->tm_wday);
-	data[SD2405AL_REG_T_MON] = bin2bcd(time->tm_mon) + 1;
+	data[SD2405AL_REG_T_MON] = bin2bcd(time->tm_mon + 1);
 	data[SD2405AL_REG_T_YEAR] = bin2bcd(time->tm_year - 100);
 
 	ret = sd2405al_enable_reg_write(sd2405al);
