@@ -119,7 +119,7 @@ static int sd3078_rtc_set_time(struct device *dev, struct rtc_time *tm)
 	rtc_data[SD3078_REG_HR] = bin2bcd(tm->tm_hour) | 0x80;
 	rtc_data[SD3078_REG_DM] = bin2bcd(tm->tm_mday);
 	rtc_data[SD3078_REG_DW] = tm->tm_wday & 0x07;
-	rtc_data[SD3078_REG_MO] = bin2bcd(tm->tm_mon) + 1;
+	rtc_data[SD3078_REG_MO] = bin2bcd(tm->tm_mon + 1);
 	rtc_data[SD3078_REG_YR] = bin2bcd(tm->tm_year - 100);
 
 #if WRITE_PROTECT_EN
